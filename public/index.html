@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Physique & Workout Planner - Customized nutrition, step targets, and workout routine based on personal metrics and body shape.">
+  <title>Physique & Workout Planner | SculptYourself</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i data-lucide="dumbbell" class="logo-icon"></i>
+        <h1>Body<span>Sculpt</span></h1>
+      </div>
+      <div class="header-actions">
+        <a class="page-link" href="daily-planner.html">Open Daily Planner</a>
+        <div class="subtitle">AI-Powered Physique & Workout Planner</div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Input Sidebar -->
+      <section class="input-sidebar" id="input-section">
+        <div class="section-title">
+          <i data-lucide="sliders" class="icon-accent"></i>
+          <h2>Configure Profile</h2>
+        </div>
+
+        <form id="planner-form" onsubmit="event.preventDefault();">
+          
+          <!-- Accent Theme Customizer -->
+          <div class="form-group-box">
+            <h3 class="group-title"><i data-lucide="palette"></i> Accent Theme</h3>
+            <div class="theme-options">
+              <button type="button" class="theme-dot active" data-theme="indigo" style="background: #6366f1;" title="Indigo"></button>
+              <button type="button" class="theme-dot" data-theme="cyan" style="background: #06b6d4;" title="Cyan"></button>
+              <button type="button" class="theme-dot" data-theme="rose" style="background: #f43f5e;" title="Rose"></button>
+              <button type="button" class="theme-dot" data-theme="emerald" style="background: #10b981;" title="Emerald"></button>
+              <button type="button" class="theme-dot" data-theme="violet" style="background: #8b5cf6;" title="Violet"></button>
+            </div>
+          </div>
+          
+          <!-- 1. Personal Stats -->
+          <div class="form-group-box">
+            <h3 class="group-title"><i data-lucide="user"></i> Personal Metrics</h3>
+            
+            <!-- Unit System Selection -->
+            <div class="unit-system-container">
+              <label class="unit-system-label">Unit System</label>
+              <div class="unit-system-options">
+                <label class="unit-system-btn">
+                  <input type="radio" name="unit-system" value="metric" checked>
+                  <span class="unit-system-btn-content">Metric (kg/cm)</span>
+                </label>
+                <label class="unit-system-btn">
+                  <input type="radio" name="unit-system" value="imperial">
+                  <span class="unit-system-btn-content">Imperial (lbs/ft)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="gender-toggle-container">
+              <label class="gender-label">Sex</label>
+              <div class="gender-options">
+                <label class="gender-btn">
+                  <input type="radio" name="sex" value="male" checked>
+                  <span class="gender-btn-content">
+                    <i data-lucide="mars"></i> Men
+                  </span>
+                </label>
+                <label class="gender-btn">
+                  <input type="radio" name="sex" value="female">
+                  <span class="gender-btn-content">
+                    <i data-lucide="venus"></i> Women
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <!-- Weight Input -->
+              <div class="input-field" id="weight-field-container">
+                <label for="weight" id="weight-label">Weight (kg)</label>
+                <div class="input-wrapper">
+                  <input type="number" id="weight" min="30" max="600" step="0.1" value="75" required>
+                  <span class="unit" id="weight-unit">kg</span>
+                </div>
+              </div>
+
+              <!-- Height Input (Metric) -->
+              <div class="input-field" id="height-metric-container">
+                <label for="height">Height (cm)</label>
+                <div class="input-wrapper">
+                  <input type="number" id="height" min="100" max="250" value="175">
+                  <span class="unit">cm</span>
+                </div>
+              </div>
+
+              <!-- Height Input (Imperial) -->
+              <div class="input-field hidden" id="height-imperial-container">
+                <label>Height (ft/in)</label>
+                <div class="dual-input-wrapper">
+                  <div class="input-wrapper">
+                    <input type="number" id="height-ft" min="3" max="8" value="5">
+                    <span class="unit">ft</span>
+                  </div>
+                  <div class="input-wrapper">
+                    <input type="number" id="height-in" min="0" max="11" value="9">
+                    <span class="unit">in</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Age Input -->
+              <div class="input-field">
+                <label for="age">Age (years)</label>
+                <div class="input-wrapper">
+                  <input type="number" id="age" min="15" max="100" value="28" required>
+                  <span class="unit">yrs</span>
+                </div>
+              </div>
+
+              <!-- Activity Level -->
+              <div class="input-field full-width">
+                <label for="activity">Activity Level (Baseline)</label>
+                <div class="select-wrapper">
+                  <select id="activity">
+                    <option value="1.2">Sedentary (Little to no exercise)</option>
+                    <option value="1.375" selected>Lightly Active (1-3 days/week)</option>
+                    <option value="1.55">Moderately Active (3-5 days/week)</option>
+                    <option value="1.725">Very Active (6-7 days hard exercise)</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="select-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Body Shape Selection -->
+          <div class="form-group-box">
+            <h3 class="group-title"><i data-lucide="body"></i> Body Shape Selection</h3>
+            <p class="group-subtitle">Select your primary body shape to align workout emphasis</p>
+            
+            <div class="shape-grid">
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="apple" checked>
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Apple Shape Silhouette -->
+                      <path d="M 50 15 C 38 15, 30 25, 30 45 C 30 75, 35 95, 50 95 C 65 95, 70 75, 70 45 C 70 25, 62 15, 50 15 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <circle cx="50" cy="55" r="18" class="shape-highlight" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Apple</span>
+                  <span class="shape-desc">Midsection emphasis</span>
+                </div>
+              </label>
+
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="pear">
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Pear Shape Silhouette -->
+                      <path d="M 50 20 C 43 20, 42 35, 38 60 C 32 90, 35 100, 50 100 C 65 100, 68 90, 62 60 C 58 35, 57 20, 50 20 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <circle cx="50" cy="80" r="20" class="shape-highlight" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Pear</span>
+                  <span class="shape-desc">Hip/Thigh emphasis</span>
+                </div>
+              </label>
+
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="rectangle">
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Rectangle Shape Silhouette -->
+                      <path d="M 36 20 L 64 20 C 64 45, 64 75, 64 100 L 36 100 C 36 75, 36 45, 36 20 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <rect x="38" y="25" width="24" height="70" class="shape-highlight" rx="2" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Rectangle</span>
+                  <span class="shape-desc">Balanced/Straight</span>
+                </div>
+              </label>
+
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="inverted_triangle">
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Inverted Triangle Silhouette -->
+                      <path d="M 30 20 L 70 20 C 66 50, 62 80, 50 100 C 38 80, 34 50, 30 20 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <polygon points="32,22 68,22 50,95" class="shape-highlight" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Inverted Triangle</span>
+                  <span class="shape-desc">Broad shoulders</span>
+                </div>
+              </label>
+
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="hourglass">
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Hourglass Silhouette -->
+                      <path d="M 32 20 C 45 20, 40 50, 48 60 C 40 70, 45 100, 32 100 L 68 100 C 55 100, 60 70, 52 60 C 60 50, 55 20, 68 20 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <path d="M 34 22 C 45 25, 45 55, 49 60 C 45 65, 45 95, 34 98 L 66 98 C 55 95, 55 65, 51 60 C 55 55, 55 25, 66 22 Z" class="shape-highlight" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Hourglass</span>
+                  <span class="shape-desc">Defined waist</span>
+                </div>
+              </label>
+
+              <label class="shape-card">
+                <input type="radio" name="body-shape" value="triangle">
+                <div class="shape-card-inner">
+                  <div class="shape-visual">
+                    <svg viewBox="0 0 100 120" class="shape-svg">
+                      <!-- Triangle Silhouette -->
+                      <path d="M 45 20 L 55 20 C 63 60, 71 85, 75 100 L 25 100 C 29 85, 37 60, 45 20 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                      <polygon points="47,22 53,22 73,98 27,98" class="shape-highlight" />
+                    </svg>
+                  </div>
+                  <span class="shape-name">Triangle</span>
+                  <span class="shape-desc">Narrow shoulders</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Goal Pathway Selection -->
+          <div class="form-group-box">
+            <h3 class="group-title"><i data-lucide="target"></i> Goal Pathway</h3>
+            
+            <div class="pathway-toggle">
+              <label class="pathway-option">
+                <input type="radio" name="pathway" value="A" checked>
+                <span class="pathway-btn-text">
+                  <strong>Pathway A</strong>
+                  <span>Weight-Span Goal</span>
+                </span>
+              </label>
+              <label class="pathway-option">
+                <input type="radio" name="pathway" value="B">
+                <span class="pathway-btn-text">
+                  <strong>Pathway B</strong>
+                  <span>Physique Target</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Pathway A Inputs -->
+            <div id="pathway-A-inputs" class="pathway-sub-panel active">
+              <div class="metrics-grid">
+                <div class="input-field">
+                  <label for="target-change">Target Weight Change</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="target-change" value="-10" step="1">
+                    <span class="unit">lbs</span>
+                  </div>
+                  <span class="input-hint">Negative for loss, positive for gain</span>
+                </div>
+
+                <div class="input-field">
+                  <label for="timeframe">Timeframe</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="timeframe" min="1" max="52" value="10">
+                    <span class="unit">weeks</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pathway B Inputs -->
+            <div id="pathway-B-inputs" class="pathway-sub-panel">
+              <label class="input-label">Select Physique Goal</label>
+              <div class="physique-selector">
+                <label class="physique-btn">
+                  <input type="radio" name="physique-goal" value="slim" checked>
+                  <span class="physique-btn-inner">
+                    <i data-lucide="leaf"></i>
+                    <span>Slim / Lean</span>
+                  </span>
+                </label>
+                <label class="physique-btn">
+                  <input type="radio" name="physique-goal" value="fit">
+                  <span class="physique-btn-inner">
+                    <i data-lucide="sparkles"></i>
+                    <span>Fit / Toned</span>
+                  </span>
+                </label>
+                <label class="physique-btn">
+                  <input type="radio" name="physique-goal" value="muscular">
+                  <span class="physique-btn-inner">
+                    <i data-lucide="swords"></i>
+                    <span>Muscular / Athletic</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Dashboard Results Panel -->
+      <section class="results-dashboard" id="dashboard-section">
+        
+        <!-- Safety Alert (Visible only when blocked by safety constraints) -->
+        <div id="safety-alert" class="alert-box error hidden">
+          <div class="alert-icon">
+            <i data-lucide="alert-triangle"></i>
+          </div>
+          <div class="alert-content">
+            <h4 class="alert-title">Safety Constraint Violation</h4>
+            <p id="safety-message">Your target requires a calorie intake that is too low or a weight change rate that is too fast to be safe.</p>
+            <button id="apply-safe-timeframe" class="btn btn-alert-action">
+              <i data-lucide="check"></i> Apply Safe Alternative Timeframe
+            </button>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid (Calculated Outputs) -->
+        <div class="dashboard-grid" id="dashboard-grid">
+          
+          <!-- Card 1: Energy Expenditure Summary -->
+          <div class="dashboard-card card-double">
+            <div class="card-header">
+              <h3><i data-lucide="flame" class="icon-accent-red"></i> Calorie Blueprint</h3>
+              <span class="badge" id="goal-badge">Weight Loss</span>
+            </div>
+            
+            <div class="calorie-layout">
+              <div class="calorie-circle-container">
+                <svg class="calorie-ring" viewBox="0 0 120 120">
+                  <circle class="calorie-ring-bg" cx="60" cy="60" r="50" />
+                  <circle class="calorie-ring-progress" id="calorie-progress" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="calorie-ring-text">
+                  <span class="value" id="target-calories">2,050</span>
+                  <span class="label">Daily kcal</span>
+                </div>
+              </div>
+              
+              <div class="calorie-stats">
+                <div class="stat-row">
+                  <span class="label"><i data-lucide="activity"></i> Basal Metabolic Rate (BMR)</span>
+                  <strong class="val" id="bmr-value">1,720 kcal</strong>
+                </div>
+                <div class="stat-row">
+                  <span class="label"><i data-lucide="zap"></i> Maintenance (TDEE)</span>
+                  <strong class="val" id="tdee-value">2,365 kcal</strong>
+                </div>
+                <div class="stat-row highlight">
+                  <span class="label"><i data-lucide="trending-down" id="change-icon"></i> Daily Adjustment</span>
+                  <strong class="val" id="adjustment-value">-315 kcal</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Macronutrient Breakdown -->
+          <div class="dashboard-card card-double">
+            <div class="card-header">
+              <h3><i data-lucide="pie-chart" class="icon-accent-blue"></i> Macronutrient Targets</h3>
+              <div class="macro-toggle-wrapper">
+                <span class="label">Adjust Remaining Split</span>
+              </div>
+            </div>
+
+            <!-- Protein is hardcoded to 2.0g/kg. Carb & Fat are adjustable. -->
+            <div class="macro-display">
+              <!-- Slider for Fat vs Carb Split -->
+              <div class="macro-slider-container">
+                <div class="slider-labels">
+                  <span>Carbs Focus</span>
+                  <span>Fat Focus</span>
+                </div>
+                <div class="slider-wrapper">
+                  <input type="range" id="macro-split-slider" min="10" max="60" value="30" class="custom-slider">
+                  <span class="slider-val-bubble" id="slider-bubble">30% Fat</span>
+                </div>
+              </div>
+
+              <div class="macro-bars">
+                <!-- Protein Bar -->
+                <div class="macro-bar-item">
+                  <div class="bar-info">
+                    <span class="macro-name protein">Protein <span class="calc-basis">(2.0g/kg)</span></span>
+                    <span class="macro-grams" id="protein-g">150g</span>
+                    <span class="macro-kcal" id="protein-kcal">600 kcal</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill protein" id="protein-bar" style="width: 30%"></div>
+                  </div>
+                </div>
+
+                <!-- Carbs Bar -->
+                <div class="macro-bar-item">
+                  <div class="bar-info">
+                    <span class="macro-name carbs">Carbohydrates <span class="calc-basis" id="carb-percent">50% of rest</span></span>
+                    <span class="macro-grams" id="carbs-g">212g</span>
+                    <span class="macro-kcal" id="carbs-kcal">848 kcal</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill carbs" id="carbs-bar" style="width: 45%"></div>
+                  </div>
+                </div>
+
+                <!-- Fat Bar -->
+                <div class="macro-bar-item">
+                  <div class="bar-info">
+                    <span class="macro-name fat">Fats <span class="calc-basis" id="fat-percent">30% of rest</span></span>
+                    <span class="macro-grams" id="fat-g">67g</span>
+                    <span class="macro-kcal" id="fat-kcal">603 kcal</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill fat" id="fat-bar" style="width: 25%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Step & Daily Activity Targets -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3><i data-lucide="footprints" class="icon-accent-green"></i> Step & Cardio Target</h3>
+            </div>
+            <div class="step-card-content">
+              <div class="step-visual">
+                <i data-lucide="footprints" class="step-icon-large"></i>
+                <div class="step-range" id="step-range-val">10,000 - 12,000</div>
+                <div class="step-label">Steps / Day</div>
+              </div>
+              <p class="step-guideline" id="step-desc">Designed to maximize energy deficit while maintaining metabolic rate.</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Cheat Meal Strategy -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3><i data-lucide="utensils" class="icon-accent-yellow"></i> Cheat Meal Strategy</h3>
+            </div>
+            <div class="cheat-meal-content">
+              <div class="cheat-badge-container">
+                <div class="cheat-option-card">
+                  <span class="opt-num">Option 1</span>
+                  <h4>BMR-Capped Weekend Meal</h4>
+                  <p>One meal containing maximum <strong id="cheat-cap-val">1,720</strong> kcal. Perfect for restaurant dining.</p>
+                </div>
+                <div class="cheat-option-card">
+                  <span class="opt-num">Option 2</span>
+                  <h4>Macro-Compliant "Healthy Cheat"</h4>
+                  <p id="healthy-cheat-desc">High-protein homemade burger (extra lean beef, low-fat cheese) or protein pancake stack with berry compote.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Interactive Meal Macro Analyzer -->
+          <div class="dashboard-card card-double" id="meal-tracker-card">
+            <div class="card-header">
+              <h3><i data-lucide="clipboard-list" class="icon-accent-blue"></i> Daily Meal Log & Budget Tracker</h3>
+              <button id="reset-meals-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="refresh-cw"></i> Reset Log
+              </button>
+            </div>
+
+            <div class="meal-tracker-layout">
+              <!-- Left Form Column -->
+              <div class="meal-tracker-form">
+                <h4 class="sub-section-title">Log a Meal</h4>
+                <div class="meal-inputs-grid">
+                  <div class="input-field full-width">
+                    <label for="meal-name">Meal Description</label>
+                    <input type="text" id="meal-name" placeholder="e.g., Grilled Chicken & Rice" class="custom-text-input">
+                  </div>
+                  <div class="input-field">
+                    <label for="meal-p">Protein (g)</label>
+                    <input type="number" id="meal-p" min="0" placeholder="0" class="custom-text-input">
+                  </div>
+                  <div class="input-field">
+                    <label for="meal-c">Carbs (g)</label>
+                    <input type="number" id="meal-c" min="0" placeholder="0" class="custom-text-input">
+                  </div>
+                  <div class="input-field">
+                    <label for="meal-f">Fat (g)</label>
+                    <input type="number" id="meal-f" min="0" placeholder="0" class="custom-text-input">
+                  </div>
+                </div>
+                <button type="button" id="add-meal-btn" class="btn btn-primary btn-full">
+                  <i data-lucide="plus-circle"></i> Deduct from Daily Budget
+                </button>
+              </div>
+
+              <!-- Right Balance Column -->
+              <div class="meal-tracker-balance">
+                <h4 class="sub-section-title">Remaining Daily Allowance</h4>
+                <div class="balance-stats">
+                  <div class="balance-item">
+                    <div class="bal-label">Calories</div>
+                    <div class="bal-val" id="rem-kcal">2,050 kcal</div>
+                    <div class="bal-progress-container"><div class="bal-progress-fill kcal" id="rem-kcal-bar" style="width: 100%"></div></div>
+                  </div>
+                  <div class="balance-item-grid">
+                    <div class="balance-item">
+                      <div class="bal-label">Protein</div>
+                      <div class="bal-val" id="rem-p">150g</div>
+                      <div class="bal-progress-container"><div class="bal-progress-fill protein" id="rem-p-bar" style="width: 100%"></div></div>
+                    </div>
+                    <div class="balance-item">
+                      <div class="bal-label">Carbs</div>
+                      <div class="bal-val" id="rem-c">212g</div>
+                      <div class="bal-progress-container"><div class="bal-progress-fill carbs" id="rem-c-bar" style="width: 100%"></div></div>
+                    </div>
+                    <div class="balance-item">
+                      <div class="bal-label">Fat</div>
+                      <div class="bal-val" id="rem-f">67g</div>
+                      <div class="bal-progress-container"><div class="bal-progress-fill fat" id="rem-f-bar" style="width: 100%"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Log List -->
+                <div class="meal-log-container">
+                  <div class="meal-log-header">Logged Today</div>
+                  <ul class="meal-log-list" id="meal-log-list">
+                    <li class="empty-log-msg">No meals logged yet. Use the form on the left.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Body Shape Specific Workout Routine -->
+          <div class="dashboard-card card-full" id="workout-card">
+            <div class="card-header">
+              <div class="title-with-subtitle">
+                <h3><i data-lucide="dumbbell" class="icon-accent-purple"></i> Sculpting Workout Routine</h3>
+                <span class="workout-subtitle" id="workout-emphasis-text">Targeted Muscle Focus: Lower Body Volume</span>
+              </div>
+              <button id="export-routine-btn" class="btn btn-secondary" onclick="window.print()">
+                <i data-lucide="printer"></i> Print / Save Routine
+              </button>
+            </div>
+
+            <div class="workout-layout">
+              <div class="workout-meta">
+                <div class="meta-item">
+                  <i data-lucide="calendar"></i>
+                  <div>
+                    <span class="lbl">Frequency</span>
+                    <strong class="val">4-5 Days / Week</strong>
+                  </div>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="timer"></i>
+                  <div>
+                    <span class="lbl">Cardio Session</span>
+                    <strong class="val" id="cardio-target">15 Mins Slow Laps</strong>
+                  </div>
+                </div>
+                <div class="meta-item">
+                  <i data-lucide="sparkles"></i>
+                  <div>
+                    <span class="lbl">Shape Focus</span>
+                    <strong class="val" id="shape-focus-badge">Inverted Triangle</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-table-container">
+                <table class="exercise-table">
+                  <thead>
+                    <tr>
+                      <th>Exercise Name</th>
+                      <th>Emphasis Area</th>
+                      <th>Sets</th>
+                      <th>Reps</th>
+                      <th>Rest Period</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exercise-list-body">
+                    <!-- Loaded dynamically via JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 SculptYourself. Designed with Premium Glassmorphism & Math-Driven Health Metrics.</p>
+    </footer>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

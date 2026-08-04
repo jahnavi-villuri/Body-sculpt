@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Planner | BodySculpt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="planner-page">
+  <div class="app-container planner-shell">
+    <header class="app-header">
+      <div class="logo">
+        <i data-lucide="calendar-days" class="logo-icon"></i>
+        <h1>Daily<span>Plan</span></h1>
+      </div>
+      <div class="header-actions">
+        <a class="page-link" href="index.html">Back to Profile</a>
+        <div class="subtitle">Daily checklist with carry-forward planning</div>
+      </div>
+    </header>
+
+    <main class="planner-layout">
+      <section class="planner-card calendar-card">
+        <div class="section-title">
+          <i data-lucide="calendar" class="icon-accent"></i>
+          <h2>Weekly Calendar</h2>
+        </div>
+        <p class="planner-help">Each day keeps the same food and exercises until you complete it.</p>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <section class="planner-card detail-card">
+        <div class="detail-toolbar">
+          <div>
+            <p class="mini-label">Selected day</p>
+            <h3 id="selected-day-title">Monday</h3>
+          </div>
+          <div class="toolbar-actions">
+            <button id="skip-day-btn" class="btn btn-secondary">Skip Day</button>
+            <button id="complete-day-btn" class="btn btn-primary">Complete</button>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <label class="field-label" for="food-plan-input">Food Plan</label>
+          <textarea id="food-plan-input" rows="3" placeholder="Write the meal plan for this day..."></textarea>
+        </div>
+
+        <div class="detail-section">
+          <label class="field-label" for="notes-input">Daily Notes</label>
+          <textarea id="notes-input" rows="3" placeholder="Add a reminder or note..."></textarea>
+        </div>
+
+        <div class="detail-section">
+          <div class="section-title compact">
+            <i data-lucide="dumbbell" class="icon-accent"></i>
+            <h2>Exercises</h2>
+          </div>
+          <ul id="exercise-list" class="exercise-list"></ul>
+          <div class="exercise-input-row">
+            <input id="new-exercise-input" type="text" placeholder="Add new exercise">
+            <button id="add-exercise-btn" class="btn btn-secondary">Add</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="daily-planner.js"></script>
+</body>
+</html>
