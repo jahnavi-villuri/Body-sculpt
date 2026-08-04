@@ -1,0 +1,128 @@
+{
+  "unitSystem": "metric",
+  "sex": "male",
+  "weight": 75,
+  "height": 175,
+  "heightFt": 5,
+  "heightIn": 9,
+  "age": 28,
+  "activity": "1.375",
+  "bodyShape": "apple",
+  "pathway": "A",
+  "targetChange": -10,
+  "timeframe": 10,
+  "physiqueGoal": "slim",
+  "macroSliderVal": 30,
+  "theme": "indigo",
+  "loggedMeals": [
+    {
+      "mealName": "rice",
+      "p": 7,
+      "c": 34,
+      "f": 20,
+      "kcal": 344
+    },
+    {
+      "mealName": "chicken",
+      "p": 40,
+      "c": 50,
+      "f": 20,
+      "kcal": 540
+    },
+    {
+      "mealName": "rice",
+      "p": 10,
+      "c": 50,
+      "f": 30,
+      "kcal": 510
+    }
+  ],
+  "dailySchedule": [
+    {
+      "day": "Monday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": [
+        "Brown Rice - 250cal"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    },
+    {
+      "day": "Wednesday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    },
+    {
+      "day": "Thursday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    },
+    {
+      "day": "Friday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    },
+    {
+      "day": "Saturday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    },
+    {
+      "day": "Sunday",
+      "status": "pending",
+      "foodPlan": "Protein + vegetables + healthy carbs",
+      "notes": "Keep hydration high and rest well.",
+      "exercises": [
+        "Morning walk",
+        "Bodyweight circuit",
+        "Stretching"
+      ],
+      "loggedMeals": []
+    }
+  ]
+}

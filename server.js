@@ -72,10 +72,20 @@ app.post('/api/state', (req, res) => {
 });
 
 // Start Server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`=================================================`);
   console.log(`🚀 BodySculpt Backend Running!`);
-  console.log(`🔗 Local Access: http://localhost:3000`);
+  console.log(`🔗 Local Access: http://localhost:${PORT}`);
   console.log(`📁 Database Path: ${DATA_FILE}`);
   console.log(`=================================================`);
+});
+
+// Error handling
+server.on('error', (err) => {
+  console.error('Server error:', err);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });

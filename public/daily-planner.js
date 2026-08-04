@@ -8,6 +8,10 @@ const newExerciseInput = document.getElementById('new-exercise-input');
 const addExerciseBtn = document.getElementById('add-exercise-btn');
 const skipDayBtn = document.getElementById('skip-day-btn');
 const completeDayBtn = document.getElementById('complete-day-btn');
+const mealLogList = document.getElementById('meal-log-list');
+const newMealInput = document.getElementById('new-meal-input');
+const addMealBtn = document.getElementById('add-meal-btn');
+const totalCaloriesDisplay = document.getElementById('total-calories');
 
 let schedule = [];
 let selectedDayIndex = 0;
@@ -22,7 +26,8 @@ function createEmptyDay(index) {
       'Morning walk',
       'Bodyweight circuit',
       'Stretching'
-    ]
+    ],
+    loggedMeals: []
   };
 }
 
@@ -38,6 +43,12 @@ function loadSchedule() {
       if (!schedule.length) {
         schedule = days.map((_, index) => createEmptyDay(index));
       }
+      // Ensure all days have exercises and loggedMeals
+      schedule = schedule.map((day, index) => ({
+        ...day,
+        exercises: day.exercises && day.exercises.length > 0 ? day.exercises : ['Morning walk', 'Bodyweight circuit', 'Stretching'],
+        loggedMeals: day.loggedMeals || []
+      }));
       renderCalendar();
       renderDayDetails();
     })
@@ -108,6 +119,40 @@ function renderDayDetails() {
     });
     exerciseList.appendChild(li);
   });
+  renderMealLog();
+}
+
+function renderMealLog() {
+  const entry = schedule[selectedDayIndex] || schedule[0];
+  if (!entry) return;
+  
+  mealLogList.innerHTML = '';
+  let totalCals = 0;
+  
+  if (!entry.loggedMeals) entry.loggedMeals = [];
+  
+  entry.loggedMeals.forEach((meal, index) => {
+    const li = document.createElement('li');
+    li.className = 'meal-item';
+    const mealText = typeof meal === 'string' ? meal : `${meal.name} - ${meal.calories}cal`;
+    li.innerHTML = `
+      <span>${mealText}</span>
+      <button type="button" class="remove-meal" data-index="${index}">✕</button>
+    `;
+    li.querySelector('.remove-meal').addEventListener('click', () => {
+      entry.loggedMeals.splice(index, 1);
+      saveSchedule();
+      renderMealLog();
+    });
+    mealLogList.appendChild(li);
+    
+    // Extract calories
+    const calorieMatch = typeof meal === 'string' ? meal.match(/(\d+)\s*cal/i) : null;
+    const mealCals = calorieMatch ? parseInt(calorieMatch[1]) : (meal.calories || 0);
+    totalCals += mealCals;
+  });
+  
+  totalCaloriesDisplay.textContent = totalCals;
 }
 
 function updateSelectedDay() {
@@ -130,6 +175,7 @@ function skipCurrentDay() {
     nextEntry.foodPlan = entry.foodPlan;
     nextEntry.notes = entry.notes;
     nextEntry.exercises = [...entry.exercises];
+    nextEntry.loggedMeals = [];
     nextEntry.status = 'pending';
   }
 
@@ -157,6 +203,16 @@ addExerciseBtn.addEventListener('click', () => {
   newExerciseInput.value = '';
   saveSchedule();
   renderDayDetails();
+});
+addMealBtn.addEventListener('click', () => {
+  const value = newMealInput.value.trim();
+  if (!value) return;
+  const entry = schedule[selectedDayIndex] || schedule[0];
+  if (!entry.loggedMeals) entry.loggedMeals = [];
+  entry.loggedMeals.push(value);
+  newMealInput.value = '';
+  saveSchedule();
+  renderMealLog();
 });
 skipDayBtn.addEventListener('click', skipCurrentDay);
 completeDayBtn.addEventListener('click', completeCurrentDay);

@@ -51,6 +51,21 @@
         </div>
 
         <div class="detail-section">
+          <div class="section-title compact">
+            <i data-lucide="utensils" class="icon-accent"></i>
+            <h2>Meal Log</h2>
+          </div>
+          <ul id="meal-log-list" class="meal-log-list"></ul>
+          <div class="meal-input-row">
+            <input id="new-meal-input" type="text" placeholder="Add meal (e.g., Chicken - 500cal)">
+            <button id="add-meal-btn" class="btn btn-secondary">Log</button>
+          </div>
+          <div class="meal-summary">
+            <span>Total Logged: <strong id="total-calories">0</strong> cal</span>
+          </div>
+        </div>
+
+        <div class="detail-section">
           <label class="field-label" for="notes-input">Daily Notes</label>
           <textarea id="notes-input" rows="3" placeholder="Add a reminder or note..."></textarea>
         </div>
